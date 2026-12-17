@@ -1,817 +1,209 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Saffron Restaurant | Fine Dining</title>
-<meta name="description" content="Experience delicious food, premium dining and fresh flavors at Saffron Restaurant.">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animal Problems &amp; Solutions – Animal Health Guide and Community</title>
+<meta name="description" content="Symptoms, home care and when to call the vet for dogs, cats, goats, sheep, cows, buffalo, poultry and horses. Ask questions and help other animal lovers.">
 <style>
-:root {
-  --bg: #11120f;
-  --surface: #1b1d18;
-  --gold: #d9a84e;
-  --white: #f8f5ed;
-  --muted: #aaa99e;
-}
-
-* { margin:0; padding:0; box-sizing:border-box; }
-
-html { scroll-behavior:smooth; }
-
-body {
-  background:var(--bg);
-  color:var(--white);
-  font-family:'DM Sans',sans-serif;
-}
-
-a { text-decoration:none; color:inherit; }
-
-button { font:inherit; cursor:pointer; }
-
-header {
-  position:sticky;
-  top:0;
-  z-index:100;
-  background:rgba(17,18,15,.96);
-  border-bottom:1px solid #ffffff15;
-}
-
-.navbar {
-  max-width:1200px;
-  margin:auto;
-  padding:18px 5%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
-.logo {
-  font-family:'Playfair Display',serif;
-  font-size:27px;
-  color:var(--gold);
-}
-
-.logo span { color:white; }
-
-.nav-links {
-  display:flex;
-  gap:30px;
-  align-items:center;
-}
-
-.nav-links a {
-  font-size:14px;
-  color:#ddd;
-  transition:.3s;
-}
-
-.nav-links a:hover { color:var(--gold); }
-
-.gold-btn {
-  background:var(--gold);
-  color:#17140e;
-  padding:13px 23px;
-  border-radius:4px;
-  font-weight:700;
-  border:0;
-  display:inline-block;
-  transition:.3s;
-}
-
-.gold-btn:hover {
-  background:#f0c879;
-  transform:translateY(-2px);
-}
-
-.menu-toggle {
-  display:none;
-  background:none;
-  border:0;
-  color:white;
-  font-size:27px;
-}
-
-/* HERO */
-
-.hero {
-  min-height:650px;
-  display:flex;
-  align-items:center;
-  background:
-  linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.2)),
-  url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=85')
-  center/cover;
-}
-
-.hero-content {
-  max-width:1200px;
-  width:100%;
-  margin:auto;
-  padding:70px 5%;
-}
-
-.tag {
-  color:var(--gold);
-  letter-spacing:4px;
-  font-size:12px;
-  font-weight:700;
-}
-
-.hero h1 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(45px,7vw,82px);
-  max-width:700px;
-  line-height:1.1;
-  margin:22px 0;
-}
-
-.hero p {
-  color:#ddd;
-  max-width:480px;
-  line-height:1.8;
-  margin-bottom:30px;
-}
-
-.section {
-  max-width:1200px;
-  margin:auto;
-  padding:90px 5%;
-}
-
-.section-heading {
-  text-align:center;
-  margin-bottom:45px;
-}
-
-.section-heading h2 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(32px,5vw,48px);
-  margin:13px 0;
-}
-
-.section-heading p { color:var(--muted); }
-
-.gold { color:var(--gold); }
-
-/* ABOUT */
-
-.about-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:50px;
-  align-items:center;
-}
-
-.about-img {
-  width:100%;
-  height:430px;
-  object-fit:cover;
-  border-radius:5px;
-}
-
-.about-text h2 {
-  font-family:'Playfair Display',serif;
-  font-size:43px;
-  margin:18px 0;
-}
-
-.about-text p {
-  color:var(--muted);
-  line-height:1.9;
-  margin-bottom:25px;
-}
-
-/* MENU */
-
-.menu-section { background:#181a15; }
-
-.menu-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:25px;
-}
-
-.food-card {
-  background:#22241e;
-  border:1px solid #ffffff10;
-  border-radius:7px;
-  overflow:hidden;
-  transition:.3s;
-}
-
-.food-card:hover { transform:translateY(-7px); }
-
-.food-card img {
-  width:100%;
-  height:220px;
-  object-fit:cover;
-}
-
-.food-info { padding:20px; }
-
-.food-info h3 {
-  font-family:'Playfair Display',serif;
-  font-size:22px;
-  margin-bottom:10px;
-}
-
-.food-info p {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.6;
-  min-height:42px;
-}
-
-.food-bottom {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-top:18px;
-}
-
-.price {
-  color:var(--gold);
-  font-size:20px;
-  font-weight:700;
-}
-
-.order-btn {
-  background:transparent;
-  color:var(--gold);
-  border:1px solid var(--gold);
-  padding:9px 14px;
-  border-radius:3px;
-}
-
-.order-btn:hover {
-  background:var(--gold);
-  color:#111;
-}
-
-/* FEATURES */
-
-.features {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:25px;
-  text-align:center;
-}
-
-.feature {
-  padding:30px 20px;
-  background:var(--surface);
-  border-radius:5px;
-}
-
-.feature .symbol {
-  font-size:35px;
-  margin-bottom:15px;
-}
-
-.feature h3 {
-  font-family:'Playfair Display',serif;
-  margin-bottom:12px;
-}
-
-.feature p {
-  color:var(--muted);
-  line-height:1.7;
-  font-size:14px;
-}
-
-/* GALLERY */
-
-.gallery {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
-}
-
-.gallery img {
-  width:100%;
-  height:240px;
-  object-fit:cover;
-  border-radius:5px;
-  transition:.3s;
-}
-
-.gallery img:hover { opacity:.75; }
-
-/* RESERVATION */
-
-.reservation {
-  background:
-  linear-gradient(#11120fe8,#11120fe8),
-  url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=80')
-  center/cover;
-}
-
-.booking-box {
-  max-width:700px;
-  margin:auto;
-  padding:35px;
-  background:#20221ceF;
-  border:1px solid #ffffff20;
-  border-radius:7px;
-}
-
-.booking-box input,
-.booking-box select,
-.booking-box textarea {
-  width:100%;
-  padding:15px;
-  margin-bottom:15px;
-  background:#11120f;
-  color:white;
-  border:1px solid #ffffff25;
-  border-radius:4px;
-  font:inherit;
-}
-
-.form-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-
-.booking-box button { width:100%; }
-
-.form-message {
-  color:var(--gold);
-  margin-top:15px;
-  text-align:center;
-  font-size:14px;
-}
-
-/* FOOTER */
-
-footer {
-  background:#090a08;
-  padding:55px 5% 20px;
-}
-
-.footer-grid {
-  max-width:1100px;
-  margin:auto;
-  display:grid;
-  grid-template-columns:2fr 1fr 1fr;
-  gap:40px;
-}
-
-footer h3 {
-  font-family:'Playfair Display',serif;
-  color:var(--gold);
-  margin-bottom:18px;
-}
-
-footer p, footer a {
-  color:var(--muted);
-  font-size:14px;
-  line-height:2;
-  display:block;
-}
-
-.copyright {
-  text-align:center;
-  border-top:1px solid #ffffff15;
-  margin-top:40px;
-  padding-top:20px;
-  color:var(--muted);
-  font-size:13px;
-}
-
-/* WHATSAPP */
-
-.whatsapp {
-  position:fixed;
-  right:22px;
-  bottom:22px;
-  z-index:99;
-  background:#25d366;
-  color:white;
-  padding:15px 19px;
-  border-radius:50px;
-  font-weight:700;
-  box-shadow:0 5px 20px #0006;
-}
-
-@media(max-width:800px) {
-  .menu-toggle { display:block; }
-
-  .nav-links {
-    display:none;
-    position:absolute;
-    top:68px;
-    left:0;
-    width:100%;
-    background:#171813;
-    padding:25px;
-    flex-direction:column;
-    gap:22px;
-  }
-
-  .nav-links.active { display:flex; }
-
-  .navbar > .gold-btn { display:none; }
-
-  .hero { min-height:570px; }
-
-  .about-grid { grid-template-columns:1fr; }
-
-  .about-img { height:300px; }
-
-  .menu-grid { grid-template-columns:repeat(2,1fr); }
-
-  .features { grid-template-columns:1fr; }
-
-  .footer-grid { grid-template-columns:1fr 1fr; }
-}
-
-@media(max-width:520px) {
-  .menu-grid { grid-template-columns:1fr; }
-
-  .gallery { grid-template-columns:1fr 1fr; }
-
-  .gallery img { height:150px; }
-
-  .form-grid { grid-template-columns:1fr; }
-
-  .booking-box { padding:20px; }
-
-  .footer-grid { grid-template-columns:1fr; }
-
-  .hero h1 { font-size:48px; }
-}
+:root{--bg:#f3f7f4;--ink:#16302b;--mute:#4d6660;--brand:#0f6b5c;--sun:#f2b632;--card:#fff;--line:#d3e0da;--warn:#fff1d6;--warnink:#6b4a00;--red:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1c19;--ink:#e6f1ed;--mute:#9db8b0;--brand:#4cc2ab;--card:#182a26;--line:#2a423c;--warn:#3a2f10;--warnink:#f5d98a;--red:#ff8a80}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header.top{background:#0f6b5c;color:#fff}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;flex-wrap:wrap;gap:8px}
+.logo{font-weight:800;font-size:1.3rem}
+nav a{color:#fff;text-decoration:none;margin-left:16px;font-weight:600}
+nav a:hover{text-decoration:underline}
+.hero{background:#0f6b5c;color:#fff;padding:36px 0 56px}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:0 0 12px;max-width:16ch}
+.hero p{max-width:54ch;margin:0 0 20px;font-size:1.1rem}
+.btn{display:inline-block;background:var(--sun);color:#2b2000;font-weight:700;border:0;border-radius:8px;padding:11px 20px;cursor:pointer;text-decoration:none;font-size:1rem}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+section{padding:40px 0}
+h2{font-size:1.7rem;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 20px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tab{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 16px;font-size:.98rem;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+body .tab[aria-pressed=true]{color:#fff}
+#q{width:100%;padding:11px 14px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:1rem;margin-bottom:16px}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:10px;padding:2px 16px}
+summary{cursor:pointer;font-weight:700;padding:13px 0}
+summary small{font-weight:400;color:var(--mute);margin-left:6px}
+details .body{padding-bottom:14px}
+details h4{margin:12px 0 2px}
+details ul{margin:4px 0 0;padding-left:20px}
+.avoid{color:var(--red)}
+.vet{border-left:4px solid var(--red);padding-left:10px;margin-top:12px}
+.note{background:var(--warn);color:var(--warnink);border-radius:8px;padding:12px 16px;margin-top:18px}
+.empty{color:var(--mute);padding:14px 0}
+form.post{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:12px;margin-bottom:22px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row{grid-template-columns:1fr}nav a{margin:0 12px 0 0}}
+label{font-weight:600;display:grid;gap:4px}
+input,select,textarea{font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:90px;resize:vertical}
+.thread{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.meta{color:var(--mute);font-size:.9rem}
+.tag{display:inline-block;background:var(--sun);color:#2b2000;border-radius:6px;padding:0 8px;font-size:.85rem;font-weight:700;margin-right:6px}
+.replies{margin:10px 0 0;padding-left:14px;border-left:3px solid var(--line)}
+.replies p{margin:6px 0;white-space:pre-line}
+.rep{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.rep input{flex:1 1 120px}.rep input.n{flex:0 1 140px}
+.rep button{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600}
+footer{background:#0f6b5c;color:#fff;padding:24px 0;margin-top:20px;font-size:.95rem}
 </style>
 </head>
-
 <body>
+<header class="top"><div class="wrap"><div class="logo">🐾 Animal Problems &amp; Solutions</div>
+<nav><a href="#health">Health Guide</a><a href="#community">Community</a><a href="#emergency">Emergencies</a></nav></div></header>
 
-<header>
-  <nav class="navbar">
-    <a href="#" class="logo">SAFFRON<span>.</span></a>
+<div class="hero"><div class="wrap">
+<h1>Know what's wrong. Know what to do.</h1>
+<p>Symptoms, home care and when to call the vet for dogs, cats, goats, sheep, cows, buffalo, poultry and horses. Ask questions and help other animal lovers.</p>
+<a class="btn" href="#health">Find an illness</a></div></div>
 
-    <button class="menu-toggle" id="menuToggle"
-    aria-label="Toggle navigation">☰</button>
+<main>
+<section id="health"><div class="wrap">
+<h2>Animal Health Guide</h2>
+<p class="sub">Pick an animal, or search by symptom or illness (for example: diarrhea, fever, limping, cough).</p>
+<div class="tabs" id="tabs" role="group" aria-label="Choose an animal"></div>
+<input id="q" type="search" placeholder="Search: diarrhea, fever, itching, bloat..." aria-label="Search illnesses">
+<div id="list"></div>
+<div class="note"><strong>Important:</strong> This guide is general information, not a replacement for a veterinarian. Medicine doses depend on the animal's weight, age and condition, so give medicines only on a vet's advice. If your animal is getting worse, call a vet immediately.</div>
+</div></section>
 
-    <div class="nav-links" id="navLinks">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#menu">Menu</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#reservation">Reservation</a>
-    </div>
+<section id="community"><div class="wrap">
+<h2>Community Q&amp;A</h2>
+<p class="sub">Ask about your animal and get an instant answer from Solution AI. Other members can reply too.</p>
+<form class="post" id="postForm">
+<div class="row">
+<label>Your name<input id="pn" required maxlength="40" autocomplete="name"></label>
+<label>Animal<select id="pa"><option>Cat</option><option>Dog</option><option>Goat / Sheep</option><option>Cow / Buffalo</option><option>Poultry / Birds</option><option>Horse / Donkey</option><option>Other</option></select></label>
+</div>
+<label>Your question or experience<textarea id="pt" required maxlength="800" placeholder="What is the problem? How long has it been going on?"></textarea></label>
+<button class="btn" type="submit">Post question</button>
+</form>
+<div id="threads" aria-live="polite"></div>
+<p class="meta" id="localnote"></p>
+</div></section>
 
-    <a href="#reservation" class="gold-btn">Book A Table</a>
-  </nav>
-</header>
+<section id="emergency"><div class="wrap">
+<h2>When it's an emergency</h2>
+<p class="sub">Do not wait. Go to a vet immediately if you see any of these:</p>
+<ul>
+<li>Difficulty breathing, or breathing with the mouth open</li>
+<li>Collapse, seizures, or being unable to stand</li>
+<li>Vomiting blood, bloody diarrhea, or non-stop vomiting</li>
+<li>A swollen, tight belly, especially in cows, buffalo, goats, sheep and horses</li>
+<li>Suspected poisoning, or heavy bleeding from a wound</li>
+<li>A male cat straining to urinate with no urine coming out</li>
+<li>A female animal straining in labour for a long time with no baby</li>
+</ul>
+</div></section>
+</main>
 
-<!-- HERO -->
-
-<section class="hero" id="home">
-  <div class="hero-content">
-    <span class="tag">WELCOME TO SAFFRON</span>
-
-    <h1>Experience The Art Of <span class="gold">Fine Dining</span></h1>
-
-    <p>
-      Discover unforgettable flavors, fresh ingredients
-      and a beautiful dining experience made just for you.
-    </p>
-
-    <a href="#menu" class="gold-btn">Explore Our Menu →</a>
-  </div>
-</section>
-
-<!-- ABOUT -->
-
-<section class="section" id="about">
-  <div class="about-grid">
-    <img class="about-img"
-    src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=85"
-    alt="Restaurant dining experience">
-
-    <div class="about-text">
-      <span class="tag">OUR STORY</span>
-
-      <h2>A Place Where <span class="gold">Taste</span> Meets Passion</h2>
-
-      <p>
-        At Saffron, we believe great food brings people together.
-        Our chefs combine fresh ingredients, creativity and
-        traditional flavors to create memorable meals.
-      </p>
-
-      <p>
-        From casual dinners to special celebrations,
-        every visit is designed to feel special.
-      </p>
-
-      <a href="#reservation" class="gold-btn">Discover More</a>
-    </div>
-  </div>
-</section>
-
-<!-- MENU -->
-
-<section class="menu-section" id="menu">
-  <div class="section">
-    <div class="section-heading">
-      <span class="tag">OUR SPECIALTIES</span>
-      <h2>Explore Our <span class="gold">Menu</span></h2>
-      <p>Fresh ingredients. Beautiful flavors. Made with love.</p>
-    </div>
-
-    <div class="menu-grid">
-
-      <div class="food-card">
-        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="Classic burger">
-        <div class="food-info">
-          <h3>Classic Burger</h3>
-          <p>Juicy grilled burger with fresh vegetables and special sauce.</p>
-          <div class="food-bottom">
-            <span class="price">$12</span>
-            <button class="order-btn" onclick="orderFood('Classic Burger')">Order Now</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="food-card">
-        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80" alt="Italian pizza">
-        <div class="food-info">
-          <h3>Italian Pizza</h3>
-          <p>Delicious cheese pizza with fresh toppings and herbs.</p>
-          <div class="food-bottom">
-            <span class="price">$15</span>
-            <button class="order-btn" onclick="orderFood('Italian Pizza')">Order Now</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="food-card">
-        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80" alt="Fresh salad">
-        <div class="food-info">
-          <h3>Fresh Salad</h3>
-          <p>Healthy seasonal vegetables with our signature dressing.</p>
-          <div class="food-bottom">
-            <span class="price">$9</span>
-            <button class="order-btn" onclick="orderFood('Fresh Salad')">Order Now</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="food-card">
-        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80" alt="Grilled chicken">
-        <div class="food-info">
-          <h3>Grilled Chicken</h3>
-          <p>Perfectly grilled chicken with aromatic spices.</p>
-          <div class="food-bottom">
-            <span class="price">$18</span>
-            <button class="order-btn" onclick="orderFood('Grilled Chicken')">Order Now</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="food-card">
-        <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=700&q=80" alt="Chocolate dessert">
-        <div class="food-info">
-          <h3>Chocolate Dessert</h3>
-          <p>Rich chocolate dessert for a sweet ending.</p>
-          <div class="food-bottom">
-            <span class="price">$8</span>
-            <button class="order-btn" onclick="orderFood('Chocolate Dessert')">Order Now</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="food-card">
-        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=700&q=80" alt="Fresh drink">
-        <div class="food-info">
-          <h3>Fresh Drink</h3>
-          <p>A refreshing drink prepared with fresh ingredients.</p>
-          <div class="food-bottom">
-            <span class="price">$6</span>
-            <button class="order-btn" onclick="orderFood('Fresh Drink')">Order Now</button>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- FEATURES -->
-
-<section class="section">
-  <div class="section-heading">
-    <span class="tag">WHY CHOOSE US</span>
-    <h2>Our <span class="gold">Promise</span></h2>
-  </div>
-
-  <div class="features">
-    <div class="feature">
-      <div class="symbol">🍽️</div>
-      <h3>Fresh Ingredients</h3>
-      <p>We focus on fresh ingredients and delicious flavors.</p>
-    </div>
-
-    <div class="feature">
-      <div class="symbol">👨‍🍳</div>
-      <h3>Expert Chefs</h3>
-      <p>Our chefs bring creativity and passion to every dish.</p>
-    </div>
-
-    <div class="feature">
-      <div class="symbol">✨</div>
-      <h3>Beautiful Ambience</h3>
-      <p>Enjoy a comfortable and welcoming dining experience.</p>
-    </div>
-  </div>
-</section>
-
-<!-- GALLERY -->
-
-<section class="menu-section" id="gallery">
-  <div class="section">
-    <div class="section-heading">
-      <span class="tag">OUR GALLERY</span>
-      <h2>A Taste Of <span class="gold">Elegance</span></h2>
-    </div>
-
-    <div class="gallery">
-      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=700&q=80" alt="Fine dining">
-      <img src="https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&fit=crop&w=700&q=80" alt="Restaurant food">
-      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80" alt="Restaurant interior">
-      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80" alt="Healthy meal">
-      <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=700&q=80" alt="Restaurant table">
-      <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=700&q=80" alt="Fresh ingredients">
-    </div>
-  </div>
-</section>
-
-<!-- RESERVATION -->
-
-<section class="reservation" id="reservation">
-  <div class="section">
-    <div class="section-heading">
-      <span class="tag">BOOK YOUR EXPERIENCE</span>
-      <h2>Reserve Your <span class="gold">Table</span></h2>
-      <p>Plan your next memorable dining experience.</p>
-    </div>
-
-    <form class="booking-box" id="bookingForm">
-
-      <div class="form-grid">
-        <input type="text" id="name" placeholder="Your Name" required>
-        <input type="email" id="email" placeholder="Your Email" required>
-      </div>
-
-      <div class="form-grid">
-        <input type="date" id="date" required>
-        <input type="time" id="time" required>
-      </div>
-
-      <select id="guests" required>
-        <option value="">Select Guests</option>
-        <option>1 Person</option>
-        <option>2 People</option>
-        <option>3 People</option>
-        <option>4 People</option>
-        <option>5 People</option>
-        <option>6+ People</option>
-      </select>
-
-      <textarea id="message" rows="3" placeholder="Special Request (Optional)"></textarea>
-
-      <button class="gold-btn" type="submit">Request Reservation</button>
-
-      <p class="form-message" id="formMessage"></p>
-    </form>
-  </div>
-</section>
-
-<!-- FOOTER -->
-
-<footer>
-  <div class="footer-grid">
-
-    <div>
-      <h3>SAFFRON.</h3>
-      <p>
-        Great food, warm hospitality and memorable moments.
-        Welcome to Saffron Restaurant.
-      </p>
-    </div>
-
-    <div>
-      <h3>Quick Links</h3>
-      <a href="#home">Home</a>
-      <a href="#about">About Us</a>
-      <a href="#menu">Our Menu</a>
-      <a href="#gallery">Gallery</a>
-    </div>
-
-    <div>
-      <h3>Contact</h3>
-      <p>Address: Your Restaurant Address</p>
-      <p>Phone: +92 300 0000000</p>
-      <p>Email: hello@example.com</p>
-    </div>
-
-  </div>
-
-  <div class="copyright">
-    © <span id="year"></span> Saffron Restaurant. All Rights Reserved.
-  </div>
-</footer>
-
-<a class="whatsapp" id="whatsappLink"
-href="https://wa.me/923000000000"
-target="_blank" rel="noopener">WhatsApp Order</a>
+<footer><div class="wrap">Animal Problems &amp; Solutions: a guide and community for people who care for animals. The information here does not replace professional veterinary advice.</div></footer>
 
 <script>
-
-// MOBILE MENU
-
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-menuToggle.addEventListener("click", () => {
-  navLinks.classList.toggle("active");
-});
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("active");
-  });
-});
-
-// WHATSAPP NUMBER
-// Replace this with the real restaurant number.
-
-const WHATSAPP_NUMBER = "923000000000";
-
-function sendWhatsApp(message) {
-  const url = "https://wa.me/" + WHATSAPP_NUMBER +
-  "?text=" + encodeURIComponent(message);
-
-  window.open(url, "_blank", "noopener");
+/* a=animal, n=illness, s=signs, c=what to do at home, x=what NOT to do, v=when to see the vet */
+const DATA=[
+/* CAT */
+{a:"Cat",n:"Vomiting and diarrhea",s:"Vomiting, loose stools, tiredness, poor appetite.",c:["Always keep fresh water available","After a few hours, offer small portions of plain, soft food","Keep the litter box clean and watch the stool"],x:["Do not give human medicines","Do not give milk"],v:"Lasts more than 24 hours, contains blood, or the cat is a kitten or very old."},
+{a:"Cat",n:"Urinary blockage (FLUTD)",s:"Going to the litter box again and again, crying, little or no urine, licking the genitals.",c:["Go to the vet right away"],x:["Do not wait to see if it passes"],v:"A male cat that cannot pass urine is an emergency. It can be fatal within a day or two."},
+{a:"Cat",n:"Fleas and skin allergies",s:"Scratching, hair loss, scabs, black specks in the fur.",c:["Check the coat with a fine comb","Wash bedding in hot water","Ask your vet for a cat-safe flea treatment"],x:["Never use dog flea products on cats, they can be toxic"],v:"Open sores, large bald patches, or a kitten with many fleas."},
+{a:"Cat",n:"Upper respiratory infection (cat flu)",s:"Sneezing, runny eyes and nose, fever, loss of appetite.",c:["Keep the cat warm and in a quiet place","Gently wipe eyes and nose with a clean damp cloth","Tempt with warm, smelly food"],x:["Do not give antibiotics without a vet"],v:"Not eating for over 1 day, laboured breathing, or a kitten."},
+{a:"Cat",n:"Ear mites",s:"Head shaking, scratching ears, dark crumbly wax.",c:["Keep other pets away until treated, mites spread easily"],x:["Do not put oil, vinegar or home remedies in the ear"],v:"Your vet can confirm and give the right ear drops."},
+/* DOG */
+{a:"Dog",n:"Vomiting and diarrhea",s:"Loose stools, vomiting, low energy, less appetite.",c:["Give small amounts of water often","After a short rest, feed bland food: boiled rice with boiled chicken, no spices","Feed small meals for 2 to 3 days"],x:["Never give chocolate, onions, grapes or raisins","Do not give human anti-diarrhea medicine"],v:"Blood, fever, lasts over 24 hours, or a puppy. Puppies can get very sick quickly."},
+{a:"Dog",n:"Parvovirus",s:"Severe bloody diarrhea, repeated vomiting, weakness, mostly in unvaccinated puppies.",c:["Go to a vet immediately, treatment needs fluids and hospital care","Keep the puppy away from other dogs"],x:["Do not treat at home alone"],v:"Always an emergency. Prevention: complete the puppy vaccine course on time."},
+{a:"Dog",n:"Skin problems, mange and ticks",s:"Itching, red skin, hair loss, scabs, bad smell, ticks.",c:["Check the whole body for ticks and fleas","Keep bedding and the living area clean","Get a vet-approved tick and flea treatment"],x:["Do not use human shampoo or kerosene or other chemicals on the skin"],v:"Sores, big bald areas, or itching that does not stop."},
+{a:"Dog",n:"Rabies and dog bites",s:"Behaviour change, drooling, fear of water, aggression, paralysis. Any bite from a stray or unknown animal is a risk.",c:["After a bite, wash the wound with soap and running water for 15 minutes","Go to a hospital for rabies vaccine immediately","Vaccinate your dogs against rabies every year or as advised"],x:["Do not wait for symptoms, rabies is nearly always fatal once symptoms start"],v:"See a doctor the same day after any bite. Tell the vet if your dog bites someone."},
+{a:"Dog",n:"Bloat (stomach twisting)",s:"Swollen hard belly, retching with nothing coming up, restlessness, drooling. More common in big, deep-chested dogs.",c:["Rush to a vet immediately"],x:["Do not wait or try to treat at home"],v:"Life-threatening within hours. Feed smaller meals and avoid heavy exercise right after eating."},
+{a:"Dog",n:"Worms and parasites",s:"Pot belly, weight loss, scooting, visible worms in stool.",c:["Deworm on a schedule set by your vet","Clean up stools quickly"],x:["Do not guess the medicine dose"],v:"Puppies need deworming earlier and more often. Ask your vet for a schedule."},
+/* GOAT / SHEEP */
+{a:"Goat / Sheep",n:"Bloat",s:"Swollen belly on the left side, discomfort, grinding teeth, not chewing cud.",c:["Walk the animal gently","Call a vet immediately"],x:["Do not suddenly feed lots of grain or wet green fodder"],v:"Can be fatal quickly. Introduce new feed slowly."},
+{a:"Goat / Sheep",n:"Diarrhea and worms",s:"Loose stools, weight loss, pale gums (anemia), swelling under the jaw.",c:["Provide clean water and dry bedding","Have a stool test done and deworm as advised","Rotate grazing areas"],x:["Do not deworm too often without testing, worms can become resistant"],v:"Lambs and kids with diarrhea, or pale gums."},
+{a:"Goat / Sheep",n:"Pneumonia",s:"Cough, nasal discharge, fast breathing, fever, dull behaviour.",c:["Move to a dry, well-ventilated shelter with no drafts","Give clean water and good feed"],x:["Do not keep animals in damp, crowded sheds"],v:"Antibiotics are often needed, so see a vet early."},
+{a:"Goat / Sheep",n:"Enterotoxemia (overeating disease)",s:"Sudden death, belly pain, convulsions, usually in fast-growing, well-fed animals.",c:["Ask your vet about the CD&amp;T vaccine","Change feed gradually over 1 to 2 weeks"],x:["Do not suddenly increase grain"],v:"Emergency. Prevention by vaccine is the best protection."},
+/* COW / BUFFALO */
+{a:"Cow / Buffalo",n:"Mastitis (udder infection)",s:"Hot, hard or swollen udder, clots or blood in milk, less milk, fever.",c:["Keep the udder, hands and bedding clean","Milk out the affected quarter often","Wash and dry teats before and after milking"],x:["Do not drink or sell milk from a treated or sick animal"],v:"Needs proper antibiotics from a vet. Start early to save the udder."},
+{a:"Cow / Buffalo",n:"Foot and mouth disease (FMD)",s:"Fever, drooling, blisters in mouth and on hooves, limping, drop in milk.",c:["Isolate sick animals immediately","Wash hands, clothes and boots before going near healthy animals","Soft feed and clean water, keep floors clean and dry"],x:["Do not move or sell animals during an outbreak"],v:"Report to the local veterinary department. Vaccinate regularly in areas where it is common."},
+{a:"Cow / Buffalo",n:"Bloat",s:"Left side of belly swollen tight, discomfort, kicking at belly, trouble breathing.",c:["Call a vet immediately","Keep the animal standing and walking"],x:["Do not let them eat wet clover or lush green fodder suddenly"],v:"Can kill within hours."},
+{a:"Cow / Buffalo",n:"Milk fever (low calcium)",s:"Weakness, trembling, unable to stand, usually right after calving.",c:["Call a vet quickly, calcium is given by injection or drip"],x:["Do not force the animal to stand or pour liquids down the throat"],v:"Emergency. Ask your vet about a pre-calving diet."},
+{a:"Cow / Buffalo",n:"Ticks and tick fever",s:"Fever, pale or yellow gums, dark urine, weakness, many ticks on the body.",c:["Treat the animal and the shed for ticks","Check ears, udder and belly often"],x:["Do not ignore high fever in a tick-infested animal"],v:"Needs blood tests and treatment from a vet."},
+{a:"Cow / Buffalo",n:"Hemorrhagic septicemia",s:"High fever, swelling of throat and neck, difficulty breathing, sudden death, common in buffalo in the rainy season.",c:["Isolate sick animals","Call a vet urgently","Vaccinate before the rainy season"],x:["Do not delay treatment"],v:"Very fast. Vaccination every year is the best protection."},
+/* POULTRY */
+{a:"Poultry / Birds",n:"Newcastle disease (Ranikhet)",s:"Coughing, sneezing, green diarrhea, twisted neck, drop in eggs, sudden deaths.",c:["Isolate sick birds","Vaccinate chicks on the vet's schedule","Keep coops clean and limit visitors"],x:["Do not add new birds without quarantine"],v:"Many deaths at once means call a poultry vet or veterinary office at once."},
+{a:"Poultry / Birds",n:"Coccidiosis",s:"Bloody or brown diarrhea, puffed feathers, weak chicks.",c:["Keep litter dry and clean","Ask your vet about an anticoccidial medicine","Give clean water"],x:["Do not overcrowd chicks"],v:"Treat quickly in young birds."},
+{a:"Poultry / Birds",n:"Respiratory disease (CRD, bronchitis)",s:"Gurgling breath, sneezing, watery eyes, swollen face.",c:["Improve ventilation without cold drafts","Reduce dust and ammonia from wet litter"],x:["Do not give antibiotics without a vet"],v:"Persistent signs, or many birds affected."},
+{a:"Poultry / Birds",n:"Fowl pox",s:"Scabby wart-like spots on comb and wattles, or white patches in the mouth.",c:["Isolate affected birds","Control mosquitoes","Vaccinate as advised"],x:["Do not pick off scabs"],v:"If birds cannot eat or breathe well."},
+/* HORSE */
+{a:"Horse / Donkey",n:"Colic (belly pain)",s:"Rolling, kicking at the belly, sweating, looking at the flanks, restlessness.",c:["Call a vet immediately","Walk the animal gently while you wait","Remove food until the vet arrives"],x:["Do not give any medicine without a vet","Do not let the horse roll violently if you can safely prevent it"],v:"Always an emergency."},
+{a:"Horse / Donkey",n:"Lameness and hoof problems",s:"Limping, heat or swelling in the leg or hoof, reluctance to move.",c:["Rest the animal","Check the hoof for stones, nails or abscess","Clean any wound with clean water"],x:["Do not work an animal that is limping"],v:"Severe limping, not putting weight on a leg, or swelling that continues."},
+{a:"Horse / Donkey",n:"Tetanus",s:"Stiff muscles, stiff walking, third eyelid showing, lockjaw.",c:["Call a vet immediately","Keep the animal in a quiet, dark place"],x:["Do not ignore deep wounds, clean them well"],v:"Prevent with a tetanus vaccine and good wound care."},
+{a:"Horse / Donkey",n:"Wounds and skin problems",s:"Cuts, sores, rain rot, lumps, itching.",c:["Rinse wounds with clean water","Keep the area clean and dry","Control flies"],x:["Do not put hot oil, ash or soil on a wound"],v:"Deep wounds, near joints, or signs of infection."}
+];
+const ANIMALS=["All",...new Set(DATA.map(d=>d.a))];
+let cur="All";
+const tabs=document.getElementById("tabs"),list=document.getElementById("list"),q=document.getElementById("q");
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function drawTabs(){tabs.innerHTML=ANIMALS.map(a=>`<button class="tab" aria-pressed="${a===cur}" data-a="${a}">${a}</button>`).join("")}
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.a;drawTabs();drawList()});
+q.addEventListener("input",drawList);
+function drawList(){
+  const t=q.value.trim().toLowerCase();
+  const items=DATA.filter(d=>(cur==="All"||d.a===cur)&&(!t||(d.n+d.s+d.a).toLowerCase().includes(t)));
+  list.innerHTML=items.length?items.map(d=>`<details><summary>${d.n}<small>${d.a}</small></summary><div class="body"><h4>Signs</h4><p>${d.s}</p><h4>What to do</h4><ul>${d.c.map(c=>`<li>${c}</li>`).join("")}</ul><h4 class="avoid">What not to do</h4><ul>${d.x.map(c=>`<li>${c}</li>`).join("")}</ul><div class="vet"><strong>See a vet when:</strong> ${d.v}</div></div></details>`).join(""):'<p class="empty">Nothing found. Ask in the community below.</p>';
 }
-
-// FOOD ORDER
-
-function orderFood(food) {
-  sendWhatsApp("Hello! I want to order: " + food);
+/* Community: saved in this browser only */
+let posts=[];
+try{posts=JSON.parse(localStorage.getItem("ps_posts")||"[]")}catch(e){posts=[]}
+function save(){try{localStorage.setItem("ps_posts",JSON.stringify(posts))}catch(e){}}
+function drawThreads(){
+  const el=document.getElementById("threads");
+  el.innerHTML=posts.length?posts.map((p,i)=>`<article class="thread"><div><span class="tag">${esc(p.a)}</span><strong>${esc(p.n)}</strong> <span class="meta">${esc(p.d)}</span></div><p>${esc(p.t)}</p>${p.r.length?`<div class="replies">${p.r.map(r=>`<p><strong>${esc(r.n)}:</strong> ${esc(r.t)}</p>`).join("")}</div>`:""}<div class="rep" data-i="${i}"><input class="n" placeholder="Name" aria-label="Your name" maxlength="40"><input class="t" placeholder="Write a reply" aria-label="Reply" maxlength="500"><button type="button">Reply</button></div></article>`).join(""):'<p class="empty">No questions yet. Be the first to ask.</p>';
 }
-
-// RESERVATION FORM
-
-document.getElementById("bookingForm")
-.addEventListener("submit", function(e) {
-
-  e.preventDefault();
-
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const date = document.getElementById("date").value;
-  const time = document.getElementById("time").value;
-  const guests = document.getElementById("guests").value;
-  const message = document.getElementById("message").value.trim();
-
-  if (!name || !email || !date || !time || !guests) {
-    return;
+/* ---- Automatic answers ----
+   Paste your Cloudflare Worker URL below to get full AI answers (see worker.js).
+   While it is empty, the site answers from its built-in health guide. */
+const AI_ENDPOINT="";
+const STOP=new Set("my the and are for with has have had its not very been does what how why can she they this that since from but when there also just got get".split(" "));
+function localAnswer(animal,text){
+  const keys=(text.toLowerCase().match(/[a-z]{3,}/g)||[]).filter(w=>!STOP.has(w));
+  const hits=DATA.filter(d=>animal==="Other"||d.a===animal).map(d=>{
+    const hay=(d.n+" "+d.s).toLowerCase();
+    return {d,s:keys.reduce((n,w)=>n+(hay.includes(w)?1:0),0)};
+  }).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,2);
+  if(!hits.length)return "I could not match this to an illness in the guide. Keep your animal comfortable with clean water and call a vet, especially if it is not eating, has a fever, or is getting worse.";
+  return hits.map(({d})=>`Possible cause: ${d.n}.\nSigns: ${d.s}\nWhat to do: ${d.c.join("; ")}.\nAvoid: ${d.x.join("; ")}.\nSee a vet when: ${d.v}`).join("\n\n")+"\n\nThis is general guidance, not a diagnosis. Please confirm with a vet.";
+}
+async function getAnswer(animal,text){
+  if(AI_ENDPOINT){
+    try{
+      const r=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({animal,question:text})});
+      if(r.ok){const j=await r.json();if(j.answer)return j.answer}
+    }catch(e){}
   }
-
-  const bookingMessage =
-    "Hello! I would like to request a table reservation.\n\n" +
-    "Name: " + name + "\n" +
-    "Email: " + email + "\n" +
-    "Date: " + date + "\n" +
-    "Time: " + time + "\n" +
-    "Guests: " + guests + "\n" +
-    "Special Request: " + message;
-
-  document.getElementById("formMessage").textContent =
-    "Opening WhatsApp to send your reservation request...";
-
-  sendWhatsApp(bookingMessage);
-
+  return localAnswer(animal,text);
+}
+document.getElementById("postForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const post={n:pn.value.trim(),a:pa.value,t:pt.value.trim(),d:new Date().toLocaleDateString("en-GB"),r:[{n:"Solution AI",t:"Thinking..."}]};
+  posts.unshift(post);pt.value="";save();drawThreads();
+  post.r[0]={n:"Solution AI",t:await getAnswer(post.a,post.t)};
+  save();drawThreads();
 });
-
-// DATE
-
-document.getElementById("date").min =
-  new Date().toISOString().split("T")[0];
-
-// YEAR
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
+document.getElementById("threads").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const box=b.parentElement,i=+box.dataset.i,n=box.querySelector(".n").value.trim()||"Guest",t=box.querySelector(".t").value.trim();
+  if(!t)return;posts[i].r.push({n,t});save();drawThreads();
+});
+document.getElementById("localnote").textContent="Note: for now, questions are saved only in your own browser. To show them to all visitors, a comments service needs to be added.";
+drawTabs();drawList();drawThreads();
 </script>
-
 </body>
 </html>
